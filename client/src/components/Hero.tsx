@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { PlayCircle, CheckCircle } from 'lucide-react';
-import heroImage from '@assets/generated_images/Luxury_real_estate_aerial_shot_d59f9840.png';
+import heroImage from '@assets/stock_images/aerial_suburban_hous_d304b5b6.jpg';
 
 export default function Hero() {
   return (
@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImage} 
-          alt="Aerial view of luxury property"
+          alt="Aerial view of central Pennsylvania residential property"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40"></div>

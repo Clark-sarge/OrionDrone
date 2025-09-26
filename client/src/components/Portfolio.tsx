@@ -4,9 +4,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { Expand, MapPin, Calendar } from 'lucide-react';
-import luxuryHome from '@assets/generated_images/Luxury_real_estate_aerial_shot_d59f9840.png';
-import constructionSite from '@assets/generated_images/Construction_site_aerial_documentation_43baab22.png';
-import commercialProperty from '@assets/generated_images/Commercial_property_aerial_view_48078e6d.png';
+import luxuryHome from '@assets/stock_images/aerial_suburban_hous_d304b5b6.jpg';
+import constructionSite from '@assets/stock_images/construction_site_ae_39c9f943.jpg';
+import commercialProperty from '@assets/stock_images/commercial_building__616b38a6.jpg';
 
 export default function Portfolio() {
   const [selectedCategory, setSelectedCategory] = useState('all');
