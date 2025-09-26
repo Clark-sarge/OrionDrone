@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { PlayCircle, CheckCircle } from 'lucide-react';
-import heroImage from '@assets/stock_images/aerial_suburban_hous_d304b5b6.jpg';
+import heroImage from '@assets/stock_images/aerial_view_rural_pe_068323e4.jpg';
 
 export default function Hero() {
   return (
@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImage} 
-          alt="Aerial view of central Pennsylvania residential property"
+          alt="Aerial view of rural Pennsylvania mountain estate"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40"></div>
@@ -17,6 +17,11 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="mb-4">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-sky-400 mb-2">
+            ORION AERIAL SOLUTIONS
+          </h2>
+        </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
           Professional Aerial Photography
           <span className="block text-sky-400">for Real Estate & Construction</span>
