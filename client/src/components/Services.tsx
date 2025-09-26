@@ -90,7 +90,7 @@ export default function Services() {
           <div className="text-center" data-testid="trust-licensed">
             <Shield className="w-12 h-12 text-primary mx-auto mb-3" />
             <h3 className="font-semibold text-foreground mb-1">Licensed & Insured</h3>
-            <p className="text-sm text-muted-foreground">FAA Part 107 certified with full liability coverage</p>
+            <p className="text-sm text-muted-foreground">FAA Part 107 certified pilots with full liability coverage</p>
           </div>
           <div className="text-center" data-testid="trust-delivery">
             <Clock className="w-12 h-12 text-primary mx-auto mb-3" />
