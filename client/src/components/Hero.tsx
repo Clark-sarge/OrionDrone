@@ -1,0 +1,70 @@
+import { Button } from '@/components/ui/button';
+import { PlayCircle, CheckCircle } from 'lucide-react';
+import heroImage from '@assets/generated_images/Luxury_real_estate_aerial_shot_d59f9840.png';
+
+export default function Hero() {
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={heroImage} 
+          alt="Aerial view of luxury property"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40"></div>
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+          Professional Aerial Photography
+          <span className="block text-sky-400">for Real Estate & Construction</span>
+        </h1>
+        
+        <p className="text-xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
+          Capture stunning aerial perspectives that showcase your properties and projects from above. 
+          Licensed, insured, and trusted by industry professionals.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+          <Button size="lg" className="text-lg px-8 py-6" data-testid="button-book-now">
+            Book Your Session
+          </Button>
+          <Button 
+            variant="outline" 
+            size="lg" 
+            className="text-lg px-8 py-6 bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30" 
+            data-testid="button-view-portfolio"
+          >
+            <PlayCircle className="w-5 h-5 mr-2" />
+            View Portfolio
+          </Button>
+        </div>
+
+        {/* Features */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-white">
+          <div className="flex items-center justify-center gap-2" data-testid="feature-licensed">
+            <CheckCircle className="w-5 h-5 text-green-400" />
+            <span className="text-sm font-medium">Licensed & Insured</span>
+          </div>
+          <div className="flex items-center justify-center gap-2" data-testid="feature-delivery">
+            <CheckCircle className="w-5 h-5 text-green-400" />
+            <span className="text-sm font-medium">24hr Delivery</span>
+          </div>
+          <div className="flex items-center justify-center gap-2" data-testid="feature-quality">
+            <CheckCircle className="w-5 h-5 text-green-400" />
+            <span className="text-sm font-medium">4K+ Resolution</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-white/70 rounded-full mt-2"></div>
+        </div>
+      </div>
+    </section>
+  );
+}

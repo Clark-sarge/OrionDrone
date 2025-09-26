@@ -1,0 +1,107 @@
+import { Button } from '@/components/ui/button';
+import { Camera, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { Link } from 'wouter';
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-card border-t border-border">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Main Footer Content */}
+        <div className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Company Info */}
+          <div className="lg:col-span-2">
+            <Link href="/">
+              <div className="flex items-center gap-2 mb-4">
+                <Camera className="w-8 h-8 text-primary" />
+                <span className="text-xl font-bold text-foreground">SkyView</span>
+              </div>
+            </Link>
+            <p className="text-muted-foreground mb-6 max-w-md leading-relaxed">
+              Professional aerial photography services for real estate and construction industries. 
+              Licensed, insured, and trusted by industry professionals throughout Southern California.
+            </p>
+            
+            {/* Contact Info */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-sm" data-testid="footer-contact-phone">
+                <Phone className="w-4 h-4 text-primary" />
+                <span className="text-foreground">(555) 123-4567</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm" data-testid="footer-contact-email">
+                <Mail className="w-4 h-4 text-primary" />
+                <span className="text-foreground">hello@skyviewdrone.com</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm" data-testid="footer-contact-location">
+                <MapPin className="w-4 h-4 text-primary" />
+                <span className="text-foreground">Los Angeles & Orange County, CA</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="font-semibold text-foreground mb-4">Services</h3>
+            <ul className="space-y-2">
+              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-real-estate">Real Estate Photography</span></Link></li>
+              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-construction">Construction Documentation</span></Link></li>
+              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-commercial">Commercial Properties</span></Link></li>
+              <li><Link href="/portfolio"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-portfolio">View Portfolio</span></Link></li>
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h3 className="font-semibold text-foreground mb-4">Company</h3>
+            <ul className="space-y-2">
+              <li><Link href="/about"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-about">About Us</span></Link></li>
+              <li><Link href="/contact"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-contact">Contact</span></Link></li>
+              <li><span className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-testid="footer-link-faq">FAQ</span></li>
+              <li><span className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-testid="footer-link-pricing">Pricing</span></li>
+            </ul>
+            
+            {/* Social Media */}
+            <div className="mt-6">
+              <h4 className="font-medium text-foreground mb-3">Follow Us</h4>
+              <div className="flex gap-2">
+                <Button variant="ghost" size="icon" className="w-8 h-8" data-testid="social-facebook">
+                  <Facebook className="w-4 h-4" />
+                </Button>
+                <Button variant="ghost" size="icon" className="w-8 h-8" data-testid="social-instagram">
+                  <Instagram className="w-4 h-4" />
+                </Button>
+                <Button variant="ghost" size="icon" className="w-8 h-8" data-testid="social-linkedin">
+                  <Linkedin className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Call to Action */}
+        <div className="py-8 border-t border-border">
+          <div className="text-center">
+            <h3 className="text-lg font-semibold text-foreground mb-2">Ready to Get Started?</h3>
+            <p className="text-muted-foreground mb-4">Get your free quote today and see how aerial photography can elevate your project.</p>
+            <Button size="lg" data-testid="footer-cta-quote">Get Free Quote</Button>
+          </div>
+        </div>
+
+        {/* Bottom Footer */}
+        <div className="py-6 border-t border-border">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+            <div>
+              <p>&copy; {currentYear} SkyView Drone Photography. All rights reserved.</p>
+            </div>
+            <div className="flex gap-6">
+              <span className="hover:text-primary transition-colors cursor-pointer" data-testid="footer-legal-privacy">Privacy Policy</span>
+              <span className="hover:text-primary transition-colors cursor-pointer" data-testid="footer-legal-terms">Terms of Service</span>
+              <span className="hover:text-primary transition-colors cursor-pointer" data-testid="footer-legal-licensing">Licensing Info</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

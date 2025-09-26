@@ -1,0 +1,275 @@
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
+import { Phone, Mail, MapPin, Clock, Calendar, Camera } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    serviceType: '',
+    projectDate: '',
+    location: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const handleInputChange = (field: string, value: string) => {
+    console.log(`Form field ${field} updated:`, value);
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    console.log('Contact form submitted:', formData);
+    
+    // Simulate form submission
+    setTimeout(() => {
+      setIsSubmitting(false);
+      toast({
+        title: "Quote Request Sent!",
+        description: "We'll get back to you within 2 hours with a custom quote.",
+      });
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        serviceType: '',
+        projectDate: '',
+        location: '',
+        message: ''
+      });
+    }, 2000);
+  };
+
+  //todo: remove mock functionality
+  const contactInfo = [
+    {
+      icon: Phone,
+      title: 'Phone',
+      details: '(555) 123-4567',
+      action: 'Call Now'
+    },
+    {
+      icon: Mail,
+      title: 'Email',
+      details: 'hello@skyviewdrone.com',
+      action: 'Send Email'
+    },
+    {
+      icon: MapPin,
+      title: 'Service Area',
+      details: 'Los Angeles County & Orange County',
+      action: 'View Coverage'
+    },
+    {
+      icon: Clock,
+      title: 'Response Time',
+      details: 'Within 2 hours during business hours',
+      action: 'Learn More'
+    }
+  ];
+
+  return (
+    <section className="py-16 bg-muted/50">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+            Get Your Free Quote
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Ready to capture stunning aerial views of your property? Get a personalized quote in minutes.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Contact Form */}
+          <div className="lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Camera className="w-5 h-5 text-primary" />
+                  Project Details
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Personal Info */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="name">Full Name *</Label>
+                      <Input
+                        id="name"
+                        value={formData.name}
+                        onChange={(e) => handleInputChange('name', e.target.value)}
+                        placeholder="Your full name"
+                        required
+                        data-testid="input-name"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="email">Email Address *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => handleInputChange('email', e.target.value)}
+                        placeholder="your@email.com"
+                        required
+                        data-testid="input-email"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => handleInputChange('phone', e.target.value)}
+                        placeholder="(555) 123-4567"
+                        data-testid="input-phone"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="company">Company/Agency</Label>
+                      <Input
+                        id="company"
+                        value={formData.company}
+                        onChange={(e) => handleInputChange('company', e.target.value)}
+                        placeholder="Your company name"
+                        data-testid="input-company"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Project Details */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="serviceType">Service Type *</Label>
+                      <Select onValueChange={(value) => handleInputChange('serviceType', value)} required>
+                        <SelectTrigger data-testid="select-service-type">
+                          <SelectValue placeholder="Select service type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="real-estate">Real Estate Photography</SelectItem>
+                          <SelectItem value="construction">Construction Documentation</SelectItem>
+                          <SelectItem value="commercial">Commercial Properties</SelectItem>
+                          <SelectItem value="custom">Custom Project</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label htmlFor="projectDate">Preferred Date</Label>
+                      <Input
+                        id="projectDate"
+                        type="date"
+                        value={formData.projectDate}
+                        onChange={(e) => handleInputChange('projectDate', e.target.value)}
+                        data-testid="input-project-date"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="location">Project Location *</Label>
+                    <Input
+                      id="location"
+                      value={formData.location}
+                      onChange={(e) => handleInputChange('location', e.target.value)}
+                      placeholder="City, State or full address"
+                      required
+                      data-testid="input-location"
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="message">Project Description</Label>
+                    <Textarea
+                      id="message"
+                      value={formData.message}
+                      onChange={(e) => handleInputChange('message', e.target.value)}
+                      placeholder="Tell us about your project, specific requirements, and any questions you have..."
+                      rows={4}
+                      data-testid="textarea-message"
+                    />
+                  </div>
+
+                  <Button 
+                    type="submit" 
+                    size="lg" 
+                    className="w-full" 
+                    disabled={isSubmitting}
+                    data-testid="button-submit-quote"
+                  >
+                    {isSubmitting ? 'Sending Request...' : 'Get Free Quote'}
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Contact Information */}
+          <div>
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle>Contact Information</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {contactInfo.map((info, index) => {
+                  const Icon = info.icon;
+                  return (
+                    <div key={index} className="flex items-start gap-3" data-testid={`contact-info-${index}`}>
+                      <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-5 h-5 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-foreground">{info.title}</h4>
+                        <p className="text-sm text-muted-foreground mb-1">{info.details}</p>
+                        <Button variant="ghost" size="sm" className="h-auto p-0 text-xs">
+                          {info.action}
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </CardContent>
+            </Card>
+
+            {/* Quick Response Badge */}
+            <Card>
+              <CardContent className="p-6 text-center">
+                <Badge className="mb-3" variant="secondary">
+                  Quick Response Guarantee
+                </Badge>
+                <h4 className="font-semibold text-foreground mb-2">2-Hour Response Time</h4>
+                <p className="text-sm text-muted-foreground mb-4">
+                  We typically respond to quote requests within 2 hours during business hours.
+                </p>
+                <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+                  <Calendar className="w-3 h-3" />
+                  Monday - Saturday, 8AM - 6PM PST
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
