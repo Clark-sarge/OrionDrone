@@ -65,7 +65,7 @@ export default function Contact() {
     {
       icon: Mail,
       title: 'Email',
-      details: 'hello@skyviewdrone.com',
+      details: 'hello@orionaerialsolutions.com',
       action: 'Send Email'
     },
     {

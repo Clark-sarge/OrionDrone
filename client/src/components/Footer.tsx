@@ -15,7 +15,7 @@ export default function Footer() {
             <Link href="/">
               <div className="flex items-center gap-2 mb-4">
                 <Camera className="w-8 h-8 text-primary" />
-                <span className="text-xl font-bold text-foreground">SkyView</span>
+                <span className="text-xl font-bold text-foreground">Orion Aerial Solutions</span>
               </div>
             </Link>
             <p className="text-muted-foreground mb-6 max-w-md leading-relaxed">
@@ -92,7 +92,7 @@ export default function Footer() {
         <div className="py-6 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <div>
-              <p>&copy; {currentYear} SkyView Drone Photography. All rights reserved.</p>
+              <p>&copy; {currentYear} Orion Aerial Solutions. All rights reserved.</p>
             </div>
             <div className="flex gap-6">
               <span className="hover:text-primary transition-colors cursor-pointer" data-testid="footer-legal-privacy">Privacy Policy</span>

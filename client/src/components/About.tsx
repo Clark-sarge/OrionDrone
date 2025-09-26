@@ -35,7 +35,7 @@ export default function About() {
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            About SkyView Drone Photography
+            About Orion Aerial Solutions
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Professional aerial photography services with years of experience serving the real estate and construction industries
@@ -43,27 +43,8 @@ export default function About() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-          {/* Left Column - Image & Stats */}
+          {/* Left Column - Stats */}
           <div>
-            <Card className="overflow-hidden mb-8">
-              <div className="aspect-square relative">
-                <img 
-                  src={pilotImage} 
-                  alt="Professional drone pilot"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent">
-                  <div className="absolute bottom-6 left-6">
-                    <Badge className="bg-primary/20 text-white border-white/20 mb-2">
-                      Licensed Pilot
-                    </Badge>
-                    <h3 className="text-white font-semibold text-xl">Mike Johnson</h3>
-                    <p className="text-white/80">FAA Certified Remote Pilot</p>
-                  </div>
-                </div>
-              </div>
-            </Card>
-
             {/* Stats */}
             <div className="grid grid-cols-2 gap-4">
               {stats.map((stat, index) => (
@@ -83,12 +64,12 @@ export default function About() {
               Trusted by Industry Professionals
             </h3>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              With over 5 years of experience in aerial photography, SkyView specializes in providing 
+              With over 5 years of experience in aerial photography, Orion Aerial Solutions specializes in providing 
               high-quality drone photography services for real estate agents, property developers, and 
               construction companies throughout Southern California.
             </p>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Our FAA-certified remote pilot brings technical expertise and artistic vision to every project, 
+              Our FAA-certified remote pilots bring technical expertise and artistic vision to every project, 
               ensuring you receive professional results that exceed expectations. We understand the unique 
               requirements of the real estate and construction industries, delivering images that help you 
               market properties effectively and document project progress accurately.

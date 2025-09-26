@@ -23,7 +23,7 @@ export default function Navigation() {
           <Link href="/">
             <div className="flex items-center gap-2 hover-elevate rounded-md px-2 py-1" data-testid="link-home">
               <Camera className="w-8 h-8 text-primary" />
-              <span className="text-xl font-bold text-foreground">SkyView</span>
+              <span className="text-xl font-bold text-foreground">Orion Aerial Solutions</span>
             </div>
           </Link>
 
