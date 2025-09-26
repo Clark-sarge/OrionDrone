@@ -20,22 +20,22 @@ export default function Footer() {
             </Link>
             <p className="text-muted-foreground mb-6 max-w-md leading-relaxed">
               Professional aerial photography services for real estate and construction industries. 
-              Licensed, insured, and trusted by industry professionals throughout Southern California.
+              Licensed, insured, and trusted by industry professionals throughout Central and North Pennsylvania.
             </p>
             
             {/* Contact Info */}
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-sm" data-testid="footer-contact-phone">
                 <Phone className="w-4 h-4 text-primary" />
-                <span className="text-foreground">(555) 123-4567</span>
+                <span className="text-foreground">570-441-9444</span>
               </div>
               <div className="flex items-center gap-2 text-sm" data-testid="footer-contact-email">
                 <Mail className="w-4 h-4 text-primary" />
-                <span className="text-foreground">hello@skyviewdrone.com</span>
+                <span className="text-foreground">orionaerial22@gmail.com</span>
               </div>
               <div className="flex items-center gap-2 text-sm" data-testid="footer-contact-location">
                 <MapPin className="w-4 h-4 text-primary" />
-                <span className="text-foreground">Los Angeles & Orange County, CA</span>
+                <span className="text-foreground">Central and North Pennsylvania</span>
               </div>
             </div>
           </div>

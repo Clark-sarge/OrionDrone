@@ -59,19 +59,19 @@ export default function Contact() {
     {
       icon: Phone,
       title: 'Phone',
-      details: '(555) 123-4567',
+      details: '570-441-9444',
       action: 'Call Now'
     },
     {
       icon: Mail,
       title: 'Email',
-      details: 'hello@orionaerialsolutions.com',
+      details: 'orionaerial22@gmail.com',
       action: 'Send Email'
     },
     {
       icon: MapPin,
       title: 'Service Area',
-      details: 'Los Angeles County & Orange County',
+      details: 'Central and North Pennsylvania',
       action: 'View Coverage'
     },
     {
@@ -142,7 +142,7 @@ export default function Contact() {
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => handleInputChange('phone', e.target.value)}
-                        placeholder="(555) 123-4567"
+                        placeholder="570-441-9444"
                         data-testid="input-phone"
                       />
                     </div>

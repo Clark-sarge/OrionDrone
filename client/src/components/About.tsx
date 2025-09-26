@@ -66,7 +66,7 @@ export default function About() {
             <p className="text-muted-foreground mb-6 leading-relaxed">
               With over 5 years of experience in aerial photography, Orion Aerial Solutions specializes in providing 
               high-quality drone photography services for real estate agents, property developers, and 
-              construction companies throughout Southern California.
+              construction companies throughout Central and North Pennsylvania.
             </p>
             <p className="text-muted-foreground mb-8 leading-relaxed">
               Our FAA-certified remote pilots bring technical expertise and artistic vision to every project, 
