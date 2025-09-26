@@ -1,0 +1,77 @@
+# Overview
+
+This is a professional drone photography business website for "Orion Aerial Solutions", specializing in aerial photography services for real estate and construction industries. The project is built as a modern full-stack web application using React, TypeScript, and Express.js with a focus on professional presentation and user experience.
+
+# User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+# System Architecture
+
+## Frontend Architecture
+- **Framework**: React with TypeScript and Vite for fast development and building
+- **UI Library**: Shadcn/ui components with Radix UI primitives for accessible, customizable components
+- **Styling**: Tailwind CSS with custom design system following professional blue color palette (Deep Professional Blue: 220 85% 25%, Sky Blue: 200 80% 60%)
+- **Routing**: Wouter for lightweight client-side routing
+- **State Management**: TanStack Query for server state management and API interactions
+- **Typography**: Inter and Poppins fonts from Google Fonts for professional appearance
+
+## Backend Architecture
+- **Server**: Express.js with TypeScript for API endpoints
+- **Development**: Hot module replacement with Vite integration for seamless development experience
+- **Error Handling**: Centralized error handling middleware with structured error responses
+- **Logging**: Custom request logging for API endpoints with duration tracking
+
+## Database Layer
+- **ORM**: Drizzle ORM for type-safe database operations
+- **Schema**: PostgreSQL with user management schema as foundation
+- **Migrations**: Drizzle Kit for database schema management and migrations
+- **Connection**: Configured for PostgreSQL via DATABASE_URL environment variable
+
+## Component Structure
+- **Layout**: Responsive design with Navigation, Hero, Services, Portfolio, About, Contact, and Footer sections
+- **Design System**: Consistent spacing using Tailwind's 4, 8, 12, and 16 unit system
+- **Responsive**: Mobile-first approach with breakpoint-specific optimizations
+- **Accessibility**: Built on Radix UI primitives ensuring WCAG compliance
+
+## Build and Development
+- **Build Tool**: Vite for fast builds and hot reloading
+- **TypeScript**: Strict configuration with path mapping for clean imports
+- **Asset Handling**: Support for images and static assets with proper optimization
+- **Environment**: Different configurations for development and production deployments
+
+# External Dependencies
+
+## UI and Styling
+- **Shadcn/ui**: Complete UI component library with Radix UI primitives
+- **Tailwind CSS**: Utility-first CSS framework with custom color palette
+- **Lucide React**: Icon library for consistent iconography
+- **Class Variance Authority**: Type-safe component variants
+- **Embla Carousel**: Touch-friendly carousel components
+
+## Development Tools
+- **Vite**: Build tool with React plugin and runtime error overlay
+- **TypeScript**: Type safety across frontend and backend
+- **ESBuild**: Fast JavaScript bundler for production builds
+- **PostCSS**: CSS processing with Autoprefixer
+
+## Backend Dependencies
+- **Express.js**: Web application framework
+- **Drizzle ORM**: Type-safe database operations
+- **Zod**: Schema validation for forms and API
+- **Connect-pg-simple**: PostgreSQL session store
+- **Date-fns**: Date manipulation utilities
+
+## Database
+- **PostgreSQL**: Primary database (configured via DATABASE_URL)
+- **Neon Database**: Serverless PostgreSQL provider integration
+
+## State Management
+- **TanStack Query**: Server state management with caching
+- **React Hook Form**: Form state management with validation
+- **Hookform Resolvers**: Zod integration for form validation
+
+## Fonts and Assets
+- **Google Fonts**: Inter and Poppins font families
+- **Stock Images**: Professional aerial photography samples
+- **Generated Images**: AI-generated professional headshots and drone operation photos
