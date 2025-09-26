@@ -71,7 +71,7 @@ export default function Contact() {
     {
       icon: MapPin,
       title: 'Service Area',
-      details: 'Central and North Pennsylvania',
+      details: 'Central and North PA',
       action: 'View Coverage'
     },
     {
