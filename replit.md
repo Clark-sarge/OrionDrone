@@ -19,14 +19,19 @@ Preferred communication style: Simple, everyday language.
 ## Backend Architecture
 - **Server**: Express.js with TypeScript for API endpoints
 - **Development**: Hot module replacement with Vite integration for seamless development experience
-- **Error Handling**: Centralized error handling middleware with structured error responses
+- **Error Handling**: Robust error handling with best-effort email delivery (DB persistence never fails silently)
 - **Logging**: Custom request logging for API endpoints with duration tracking
+- **Email Service**: Resend integration for quote request notifications with graceful fallback handling
+- **API Endpoints**: 
+  - POST /api/quotes - Save quote requests to database and send email notifications
 
 ## Database Layer
-- **ORM**: Drizzle ORM for type-safe database operations
-- **Schema**: PostgreSQL with user management schema as foundation
-- **Migrations**: Drizzle Kit for database schema management and migrations
+- **ORM**: Drizzle ORM for type-safe database operations with Neon HTTP adapter
+- **Schema**: PostgreSQL with users and quote_requests tables
+- **Storage**: Dual implementation (MemStorage for development, DbStorage for production)
+- **Migrations**: Drizzle Kit for database schema management (npm run db:push)
 - **Connection**: Configured for PostgreSQL via DATABASE_URL environment variable
+- **Quote Requests**: Full CRUD operations with automatic timestamps and UUID primary keys
 
 ## Component Structure
 - **Layout**: Responsive design with Navigation, Hero, Services, Portfolio, About, Contact, and Footer sections
