@@ -4,9 +4,9 @@ import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { Expand, MapPin, Calendar } from 'lucide-react';
-import luxuryHome from '@assets/stock_images/aerial_suburban_hous_d304b5b6.jpg';
-import constructionSite from '@assets/stock_images/construction_site_ae_39c9f943.jpg';
-import commercialProperty from '@assets/stock_images/commercial_building__616b38a6.jpg';
+import luxuryHome from '@assets/MAX_0008_1759795206272.jpg';
+import constructionSite from '@assets/MAX_0004_1759795364477.jpg';
+import commercialProperty from '@assets/MAX_0115_1759795130328.jpg';
 
 export default function Portfolio() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -15,57 +15,57 @@ export default function Portfolio() {
   const portfolioItems = [
     {
       id: 1,
-      title: 'Luxury Residential Estate',
+      title: 'Commercial Building Complex',
       category: 'real-estate',
       image: luxuryHome,
-      location: 'Beverly Hills, CA',
+      location: 'Central PA',
       date: '2024-03-15',
-      description: 'Stunning aerial photography showcasing this $12M luxury estate with pool, gardens, and panoramic views.'
+      description: 'Professional aerial photography showcasing commercial property with surrounding landscape and parking facilities.'
     },
     {
       id: 2,
-      title: 'Commercial Construction Progress',
+      title: 'Residential Construction Progress',
       category: 'construction',
       image: constructionSite,
-      location: 'Downtown LA, CA',
+      location: 'North PA',
       date: '2024-03-10',
-      description: 'Monthly progress documentation for a 40-story commercial development project.'
+      description: 'Construction documentation capturing building progress and site development for residential project.'
     },
     {
       id: 3,
-      title: 'Corporate Office Complex',
+      title: 'Commercial Property Complex',
       category: 'commercial',
       image: commercialProperty,
-      location: 'Irvine, CA',
+      location: 'Central PA',
       date: '2024-03-05',
-      description: 'Comprehensive aerial coverage of a 500,000 sq ft office complex for marketing materials.'
+      description: 'Comprehensive aerial coverage of commercial building complex with parking and surrounding green space.'
     },
     {
       id: 4,
-      title: 'Oceanfront Villa',
+      title: 'Residential Property',
       category: 'real-estate',
       image: luxuryHome,
-      location: 'Malibu, CA',
+      location: 'North PA',
       date: '2024-02-28',
-      description: 'Breathtaking oceanfront property photography capturing both architecture and natural beauty.'
+      description: 'Aerial photography showcasing residential property with beautiful rural surroundings and landscape.'
     },
     {
       id: 5,
-      title: 'Infrastructure Project',
+      title: 'New Construction Site',
       category: 'construction',
       image: constructionSite,
-      location: 'Orange County, CA',
+      location: 'Central PA',
       date: '2024-02-20',
-      description: 'Bridge construction documentation showing project phases and environmental integration.'
+      description: 'Construction site documentation showing building phases and property development progress.'
     },
     {
       id: 6,
-      title: 'Retail Shopping Center',
+      title: 'Commercial Building',
       category: 'commercial',
       image: commercialProperty,
-      location: 'Santa Monica, CA',
+      location: 'North PA',
       date: '2024-02-15',
-      description: 'Mixed-use development showcasing retail spaces, parking, and surrounding area context.'
+      description: 'Professional aerial documentation of commercial property showcasing facilities and site layout.'
     }
   ];
 
