@@ -26,11 +26,7 @@ export default function Contact() {
 
   const quoteMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
-      return await apiRequest('/api/quotes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
+      return await apiRequest('POST', '/api/quotes', data);
     },
     onSuccess: () => {
       toast({
