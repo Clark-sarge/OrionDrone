@@ -8,6 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Phone, Mail, MapPin, Clock, Calendar, Camera } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useMutation } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -20,25 +22,20 @@ export default function Contact() {
     location: '',
     message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleInputChange = (field: string, value: string) => {
-    console.log(`Form field ${field} updated:`, value);
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    console.log('Contact form submitted:', formData);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+  const quoteMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      return await apiRequest('/api/quotes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+    },
+    onSuccess: () => {
       toast({
         title: "Quote Request Sent!",
-        description: "We'll get back to you within 2 hours with a custom quote.",
+        description: "We'll get back to you within 2 hours. Check your email for confirmation.",
       });
       // Reset form
       setFormData({
@@ -51,7 +48,25 @@ export default function Contact() {
         location: '',
         message: ''
       });
-    }, 2000);
+    },
+    onError: (error: Error) => {
+      console.error('Quote submission error:', error);
+      toast({
+        title: "Failed to Send Request",
+        description: "Please try again or call us at 570-441-9444.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleInputChange = (field: string, value: string) => {
+    console.log(`Form field ${field} updated:`, value);
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    quoteMutation.mutate(formData);
   };
 
   //todo: remove mock functionality
@@ -214,10 +229,10 @@ export default function Contact() {
                     type="submit" 
                     size="lg" 
                     className="w-full" 
-                    disabled={isSubmitting}
+                    disabled={quoteMutation.isPending}
                     data-testid="button-submit-quote"
                   >
-                    {isSubmitting ? 'Sending Request...' : 'Get Free Quote'}
+                    {quoteMutation.isPending ? 'Sending Request...' : 'Get Free Quote'}
                   </Button>
                 </form>
               </CardContent>
