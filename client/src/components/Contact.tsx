@@ -262,6 +262,12 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
               <CardContent className="space-y-4">
                 {contactInfo.map((info, index) => {
                   const Icon = info.icon;
+                  const getLink = () => {
+                    if (info.title === 'Phone') return 'tel:570-441-9444';
+                    if (info.title === 'Email') return 'mailto:orionaerial22@gmail.com';
+                    return '#';
+                  };
+                  
                   return (
                     <div key={index} className="flex items-start gap-3" data-testid={`contact-info-${index}`}>
                       <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -270,8 +276,10 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                       <div>
                         <h4 className="font-medium text-foreground">{info.title}</h4>
                         <p className="text-sm text-muted-foreground mb-1">{info.details}</p>
-                        <Button variant="ghost" size="sm" className="h-auto p-0 text-xs">
-                          {info.action}
+                        <Button variant="ghost" size="sm" className="h-auto p-0 text-xs" asChild>
+                          <a href={getLink()}>
+                            {info.action}
+                          </a>
                         </Button>
                       </div>
                     </div>
