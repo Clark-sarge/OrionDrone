@@ -3,7 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Home, Building2, Camera, Clock, Shield, Star } from 'lucide-react';
 
-export default function Services() {
+interface ServicesProps {
+  onSelectPackage: (serviceType: string) => void;
+}
+
+export default function Services({ onSelectPackage }: ServicesProps) {
   //todo: remove mock functionality
   const services = [
     {
@@ -76,7 +80,12 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <Button className="w-full" variant={service.popular ? "default" : "outline"} data-testid={`button-select-${service.id}`}>
+                  <Button 
+                    className="w-full" 
+                    variant={service.popular ? "default" : "outline"} 
+                    onClick={() => onSelectPackage(service.id)}
+                    data-testid={`button-select-${service.id}`}
+                  >
                     Select Package
                   </Button>
                 </CardContent>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -11,7 +11,12 @@ import { useToast } from '@/hooks/use-toast';
 import { useMutation } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 
-export default function Contact() {
+interface ContactProps {
+  preselectedService?: string;
+  onServiceSelected?: () => void;
+}
+
+export default function Contact({ preselectedService = '', onServiceSelected }: ContactProps) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -54,6 +59,15 @@ export default function Contact() {
       });
     },
   });
+
+  useEffect(() => {
+    if (preselectedService) {
+      setFormData(prev => ({ ...prev, serviceType: preselectedService }));
+      if (onServiceSelected) {
+        onServiceSelected();
+      }
+    }
+  }, [preselectedService, onServiceSelected]);
 
   const handleInputChange = (field: string, value: string) => {
     console.log(`Form field ${field} updated:`, value);
@@ -173,7 +187,11 @@ export default function Contact() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="serviceType">Service Type *</Label>
-                      <Select onValueChange={(value) => handleInputChange('serviceType', value)} required>
+                      <Select 
+                        value={formData.serviceType} 
+                        onValueChange={(value) => handleInputChange('serviceType', value)} 
+                        required
+                      >
                         <SelectTrigger data-testid="select-service-type">
                           <SelectValue placeholder="Select service type" />
                         </SelectTrigger>

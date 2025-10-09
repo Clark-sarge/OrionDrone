@@ -2,7 +2,11 @@ import { Button } from '@/components/ui/button';
 import { PlayCircle, CheckCircle } from 'lucide-react';
 import heroImage from '@assets/MAX_0008_1759795206272.jpg';
 
-export default function Hero() {
+interface HeroProps {
+  onBookSession: () => void;
+}
+
+export default function Hero({ onBookSession }: HeroProps) {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -33,7 +37,7 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-          <Button size="lg" className="text-lg px-8 py-6" data-testid="button-book-now">
+          <Button size="lg" className="text-lg px-8 py-6" onClick={onBookSession} data-testid="button-book-now">
             Book Your Session
           </Button>
           <Button 
