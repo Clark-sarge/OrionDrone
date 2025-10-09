@@ -7,6 +7,13 @@ interface HeroProps {
 }
 
 export default function Hero({ onBookSession }: HeroProps) {
+  const scrollToPortfolio = () => {
+    const portfolioSection = document.getElementById('portfolio');
+    if (portfolioSection) {
+      portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -44,6 +51,7 @@ export default function Hero({ onBookSession }: HeroProps) {
             variant="outline" 
             size="lg" 
             className="text-lg px-8 py-6 bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white/30" 
+            onClick={scrollToPortfolio}
             data-testid="button-view-portfolio"
           >
             <PlayCircle className="w-5 h-5 mr-2" />

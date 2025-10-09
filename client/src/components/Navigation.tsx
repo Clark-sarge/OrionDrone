@@ -7,6 +7,14 @@ export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location] = useLocation();
 
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    setIsMobileMenuOpen(false);
+  };
+
   const navItems = [
     { name: 'Home', href: '/' },
     { name: 'Services', href: '/services' },
@@ -43,7 +51,7 @@ export default function Navigation() {
                 </button>
               </Link>
             ))}
-            <Button data-testid="button-quote">Get Quote</Button>
+            <Button onClick={scrollToContact} data-testid="button-quote">Get Quote</Button>
           </div>
 
           {/* Mobile menu button */}
@@ -78,7 +86,7 @@ export default function Navigation() {
                   </button>
                 </Link>
               ))}
-              <Button className="mt-2" data-testid="mobile-button-quote">Get Quote</Button>
+              <Button className="mt-2" onClick={scrollToContact} data-testid="mobile-button-quote">Get Quote</Button>
             </div>
           </div>
         )}

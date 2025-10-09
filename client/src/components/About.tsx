@@ -5,6 +5,13 @@ import { CheckCircle, Award, Users, Clock, Shield } from 'lucide-react';
 import pilotImage from '@assets/generated_images/Professional_drone_pilot_portrait_bbb0b912.png';
 
 export default function About() {
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   //todo: remove mock functionality
   const stats = [
     { number: '500+', label: 'Projects Completed' },
@@ -107,7 +114,7 @@ export default function About() {
               </div>
             </div>
 
-            <Button size="lg" data-testid="button-contact">Get In Touch</Button>
+            <Button size="lg" onClick={scrollToContact} data-testid="button-contact">Get In Touch</Button>
           </div>
         </div>
 
