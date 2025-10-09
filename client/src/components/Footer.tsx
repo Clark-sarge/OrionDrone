@@ -5,6 +5,13 @@ import { Link } from 'wouter';
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <footer className="bg-card border-t border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,14 +72,20 @@ export default function Footer() {
             <div className="mt-6">
               <h4 className="font-medium text-foreground mb-3">Follow Us</h4>
               <div className="flex gap-2">
-                <Button variant="ghost" size="icon" className="w-8 h-8" data-testid="social-facebook">
-                  <Facebook className="w-4 h-4" />
+                <Button variant="ghost" size="icon" className="w-8 h-8" asChild>
+                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" data-testid="social-facebook">
+                    <Facebook className="w-4 h-4" />
+                  </a>
                 </Button>
-                <Button variant="ghost" size="icon" className="w-8 h-8" data-testid="social-instagram">
-                  <Instagram className="w-4 h-4" />
+                <Button variant="ghost" size="icon" className="w-8 h-8" asChild>
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" data-testid="social-instagram">
+                    <Instagram className="w-4 h-4" />
+                  </a>
                 </Button>
-                <Button variant="ghost" size="icon" className="w-8 h-8" data-testid="social-linkedin">
-                  <Linkedin className="w-4 h-4" />
+                <Button variant="ghost" size="icon" className="w-8 h-8" asChild>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-testid="social-linkedin">
+                    <Linkedin className="w-4 h-4" />
+                  </a>
                 </Button>
               </div>
             </div>
@@ -84,7 +97,7 @@ export default function Footer() {
           <div className="text-center">
             <h3 className="text-lg font-semibold text-foreground mb-2">Ready to Get Started?</h3>
             <p className="text-muted-foreground mb-4">Get your free quote today and see how aerial photography can elevate your project.</p>
-            <Button size="lg" data-testid="footer-cta-quote">Get Free Quote</Button>
+            <Button size="lg" onClick={scrollToContact} data-testid="footer-cta-quote">Get Free Quote</Button>
           </div>
         </div>
 
