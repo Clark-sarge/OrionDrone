@@ -5,22 +5,27 @@ import { Link, useLocation } from 'wouter';
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [location] = useLocation();
+  const [activeSection, setActiveSection] = useState('home');
 
-  const scrollToContact = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const scrollToSection = (sectionId: string) => {
+    if (sectionId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
+    setActiveSection(sectionId);
     setIsMobileMenuOpen(false);
   };
 
   const navItems = [
-    { name: 'Home', href: '/' },
-    { name: 'Services', href: '/services' },
-    { name: 'Portfolio', href: '/portfolio' },
-    { name: 'About', href: '/about' },
-    { name: 'Contact', href: '/contact' },
+    { name: 'Home', sectionId: 'home' },
+    { name: 'Services', sectionId: 'services' },
+    { name: 'Portfolio', sectionId: 'portfolio' },
+    { name: 'About', sectionId: 'about' },
+    { name: 'Contact', sectionId: 'contact' },
   ];
 
   return (
@@ -38,20 +43,20 @@ export default function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              <Link key={item.name} href={item.href}>
-                <button
-                  className={`text-sm font-medium transition-colors hover-elevate rounded-md px-3 py-2 ${
-                    location === item.href 
-                      ? 'text-primary bg-primary/10' 
-                      : 'text-foreground hover:text-primary'
-                  }`}
-                  data-testid={`link-${item.name.toLowerCase()}`}
-                >
-                  {item.name}
-                </button>
-              </Link>
+              <button
+                key={item.name}
+                onClick={() => scrollToSection(item.sectionId)}
+                className={`text-sm font-medium transition-colors hover-elevate rounded-md px-3 py-2 ${
+                  activeSection === item.sectionId
+                    ? 'text-primary bg-primary/10' 
+                    : 'text-foreground hover:text-primary'
+                }`}
+                data-testid={`link-${item.name.toLowerCase()}`}
+              >
+                {item.name}
+              </button>
             ))}
-            <Button onClick={scrollToContact} data-testid="button-quote">Get Quote</Button>
+            <Button onClick={() => scrollToSection('contact')} data-testid="button-quote">Get Quote</Button>
           </div>
 
           {/* Mobile menu button */}
@@ -72,21 +77,20 @@ export default function Navigation() {
           <div className="md:hidden border-t border-border py-4">
             <div className="flex flex-col gap-2">
               {navItems.map((item) => (
-                <Link key={item.name} href={item.href}>
-                  <button
-                    className={`w-full text-left text-sm font-medium py-2 px-3 rounded-md transition-colors hover-elevate ${
-                      location === item.href 
-                        ? 'text-primary bg-primary/10' 
-                        : 'text-foreground hover:text-primary'
-                    }`}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    data-testid={`mobile-link-${item.name.toLowerCase()}`}
-                  >
-                    {item.name}
-                  </button>
-                </Link>
+                <button
+                  key={item.name}
+                  onClick={() => scrollToSection(item.sectionId)}
+                  className={`w-full text-left text-sm font-medium py-2 px-3 rounded-md transition-colors hover-elevate ${
+                    activeSection === item.sectionId
+                      ? 'text-primary bg-primary/10' 
+                      : 'text-foreground hover:text-primary'
+                  }`}
+                  data-testid={`mobile-link-${item.name.toLowerCase()}`}
+                >
+                  {item.name}
+                </button>
               ))}
-              <Button className="mt-2" onClick={scrollToContact} data-testid="mobile-button-quote">Get Quote</Button>
+              <Button className="mt-2" onClick={() => scrollToSection('contact')} data-testid="mobile-button-quote">Get Quote</Button>
             </div>
           </div>
         )}
