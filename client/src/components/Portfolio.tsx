@@ -10,6 +10,13 @@ import commercialProperty from '@assets/MAX_0115_1759795130328.jpg';
 
 export default function Portfolio() {
   const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
   
   //todo: remove mock functionality
   const portfolioItems = [
@@ -183,7 +190,7 @@ export default function Portfolio() {
         {/* Call to Action */}
         <div className="text-center">
           <p className="text-muted-foreground mb-4">Ready to showcase your property with professional aerial photography?</p>
-          <Button size="lg" data-testid="button-start-project">Start Your Project</Button>
+          <Button size="lg" onClick={scrollToContact} data-testid="button-start-project">Start Your Project</Button>
         </div>
       </div>
     </section>
