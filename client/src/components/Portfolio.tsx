@@ -50,33 +50,6 @@ export default function Portfolio() {
     },
     {
       id: 4,
-      title: 'Residential Property',
-      category: 'real-estate',
-      image: luxuryHome,
-      location: 'North PA',
-      date: '2024-02-28',
-      description: 'Aerial photography showcasing residential property with beautiful rural surroundings and landscape.'
-    },
-    {
-      id: 5,
-      title: 'New Construction Site',
-      category: 'construction',
-      image: constructionSite,
-      location: 'Central PA',
-      date: '2024-02-20',
-      description: 'Construction site documentation showing building phases and property development progress.'
-    },
-    {
-      id: 6,
-      title: 'Commercial Building',
-      category: 'commercial',
-      image: commercialProperty,
-      location: 'North PA',
-      date: '2024-02-15',
-      description: 'Professional aerial documentation of commercial property showcasing facilities and site layout.'
-    },
-    {
-      id: 7,
       title: 'Commercial Facility with Parking',
       category: 'commercial',
       image: commercialBuilding2,
