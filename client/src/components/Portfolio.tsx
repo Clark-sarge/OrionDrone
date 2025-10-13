@@ -7,6 +7,7 @@ import { Expand, MapPin, Calendar } from 'lucide-react';
 import luxuryHome from '@assets/MAX_0008_1759795206272.jpg';
 import constructionSite from '@assets/MAX_0004_1759795364477.jpg';
 import commercialProperty from '@assets/MAX_0115_1759795130328.jpg';
+import commercialBuilding2 from '@assets/MAX_0027_1760315956784.jpg';
 
 export default function Portfolio() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -73,6 +74,15 @@ export default function Portfolio() {
       location: 'North PA',
       date: '2024-02-15',
       description: 'Professional aerial documentation of commercial property showcasing facilities and site layout.'
+    },
+    {
+      id: 7,
+      title: 'Commercial Facility with Parking',
+      category: 'commercial',
+      image: commercialBuilding2,
+      location: 'Central PA',
+      date: '2024-03-20',
+      description: 'Aerial view of commercial building complex with extensive parking facilities and surrounding infrastructure.'
     }
   ];
 
