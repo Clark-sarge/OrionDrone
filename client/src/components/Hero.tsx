@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { PlayCircle, CheckCircle } from 'lucide-react';
-import heroImage from '@assets/MAX_0008_1759795206272.jpg';
+import heroImage from '@assets/CentralPAFarmImage0223_1760570721405.png';
 
 interface HeroProps {
   onBookSession: () => void;
@@ -20,7 +20,7 @@ export default function Hero({ onBookSession }: HeroProps) {
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImage} 
-          alt="Aerial view of PA commercial property"
+          alt="Aerial view of Pennsylvania farm in winter"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40"></div>
