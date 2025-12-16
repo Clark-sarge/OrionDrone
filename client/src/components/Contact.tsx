@@ -167,7 +167,7 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => handleInputChange('phone', e.target.value)}
-                        placeholder="570-441-9444"
+                        placeholder="xxx-xxx-xxxx"
                         data-testid="input-phone"
                       />
                     </div>
