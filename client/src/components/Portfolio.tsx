@@ -28,7 +28,7 @@ export default function Portfolio() {
       image: luxuryHome,
       location: 'Central PA',
       date: '2024-03-15',
-      description: 'Professional aerial photography showcasing commercial property with surrounding landscape and parking facilities.'
+      description: 'Professional drone aerial photography showcasing commercial real estate property with surrounding landscape and parking facilities - captured by licensed UAS pilot.'
     },
     {
       id: 2,
@@ -37,7 +37,7 @@ export default function Portfolio() {
       image: constructionSite,
       location: 'North PA',
       date: '2024-03-10',
-      description: 'Construction documentation capturing building progress and site development for residential project.'
+      description: 'Aerial video and drone photography for construction documentation capturing building progress and site development for residential project.'
     },
     {
       id: 3,
@@ -46,7 +46,7 @@ export default function Portfolio() {
       image: commercialProperty,
       location: 'Central PA',
       date: '2024-03-05',
-      description: 'Comprehensive aerial coverage of commercial building complex with parking and surrounding green space.'
+      description: 'Comprehensive drone photography and aerial media coverage of commercial building complex with parking and surrounding green space.'
     },
     {
       id: 4,
@@ -55,7 +55,7 @@ export default function Portfolio() {
       image: commercialBuilding2,
       location: 'Central PA',
       date: '2024-03-20',
-      description: 'Aerial view of commercial building complex with extensive parking facilities and surrounding infrastructure.'
+      description: 'Professional aerial photography and video of commercial building complex with extensive parking facilities - real estate drone photography services.'
     }
   ];
 
@@ -71,15 +71,15 @@ export default function Portfolio() {
     : portfolioItems.filter(item => item.category === selectedCategory);
 
   return (
-    <section id="portfolio" className="py-16 bg-muted/50">
+    <section id="portfolio" aria-label="Drone Photography Portfolio" className="py-16 bg-muted/50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
+        <header className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Our Portfolio
+            Aerial Photography Portfolio
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Explore our recent aerial photography projects showcasing the quality and expertise we bring to every shoot
+            Explore our recent drone photography and aerial video projects showcasing the quality and expertise we bring to every real estate and construction shoot
           </p>
 
           {/* Category Filters */}
@@ -102,7 +102,7 @@ export default function Portfolio() {
               </Button>
             ))}
           </div>
-        </div>
+        </header>
 
         {/* Portfolio Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
@@ -113,8 +113,9 @@ export default function Portfolio() {
                   <div className="relative aspect-video overflow-hidden">
                     <img 
                       src={item.image} 
-                      alt={item.title}
+                      alt={`${item.title} - Professional drone aerial photography by Orion Aerial Solutions`}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="absolute bottom-4 left-4 right-4">
@@ -146,7 +147,7 @@ export default function Portfolio() {
                 <div className="relative aspect-video w-full">
                   <img 
                     src={item.image} 
-                    alt={item.title}
+                    alt={`${item.title} - Professional drone aerial photography by Orion Aerial Solutions`}
                     className="w-full h-full object-cover"
                   />
                 </div>

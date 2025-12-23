@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
-import { Camera, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { Link } from 'wouter';
+import orionLogo from '@assets/OrionA_logo_1766454007989.jpg';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -21,13 +22,12 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Link href="/">
               <div className="flex items-center gap-2 mb-4">
-                <Camera className="w-8 h-8 text-primary" />
-                <span className="text-xl font-bold text-foreground">Orion Aerial Solutions</span>
+                <img src={orionLogo} alt="Orion Aerial Solutions - Professional Drone Photography" className="h-12 w-auto object-contain" />
               </div>
             </Link>
             <p className="text-muted-foreground mb-6 max-w-md leading-relaxed">
-              Professional aerial photography services for real estate and construction industries. 
-              Licensed, insured, and trusted by industry professionals throughout Central and North PA.
+              Professional drone photography and aerial video services for real estate and construction industries. 
+              Licensed UAS pilot, insured, and trusted by industry professionals throughout Central and North PA.
             </p>
             
             {/* Contact Info */}
@@ -51,9 +51,9 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-foreground mb-4">Services</h3>
             <ul className="space-y-2">
-              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-real-estate">Real Estate Photography</span></Link></li>
-              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-construction">Construction Documentation</span></Link></li>
-              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-commercial">Commercial Properties</span></Link></li>
+              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-real-estate">Real Estate Drone Photography</span></Link></li>
+              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-construction">Construction Aerial Documentation</span></Link></li>
+              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-commercial">Commercial Property Media</span></Link></li>
               <li><Link href="/portfolio"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-portfolio">View Portfolio</span></Link></li>
             </ul>
           </div>
@@ -96,7 +96,7 @@ export default function Footer() {
         <div className="py-8 border-t border-border">
           <div className="text-center">
             <h3 className="text-lg font-semibold text-foreground mb-2">Ready to Get Started?</h3>
-            <p className="text-muted-foreground mb-4">Get your free quote today and see how aerial photography can elevate your project.</p>
+            <p className="text-muted-foreground mb-4">Get your free quote today and see how professional drone photography and aerial video can elevate your real estate or construction project.</p>
             <Button size="lg" onClick={scrollToContact} data-testid="footer-cta-quote">Get Free Quote</Button>
           </div>
         </div>

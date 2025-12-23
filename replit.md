@@ -80,3 +80,32 @@ Preferred communication style: Simple, everyday language.
 - **Google Fonts**: Inter and Poppins font families
 - **Stock Images**: Professional aerial photography samples
 - **Generated Images**: AI-generated professional headshots and drone operation photos
+- **Logo**: Custom Orion logo with drone and Omega symbol (OrionA_logo_1766454007989.jpg)
+
+# SEO Configuration
+
+## Meta Tags (in client/index.html)
+- **Title**: "Orion Aerial Solutions | Professional Drone Photography for Real Estate & Construction"
+- **Description**: Licensed UAS drone pilot providing aerial photography and video services
+- **Keywords**: drone, drone photography, real estate, construction, UAS, aerial photography, media, video, pilot
+- **Canonical URL**: https://orionaerialmedia.com/
+
+## Open Graph & Social
+- Complete Open Graph tags for Facebook sharing
+- Twitter Card metadata for Twitter/X sharing
+- Professional image references for social previews
+
+## Structured Data (JSON-LD)
+- **LocalBusiness** schema with service area, contact info, and service types
+- **ProfessionalService** schema with offer catalog for drone photography services
+- Service types: Real Estate Aerial Photography, Construction Documentation, Commercial Media
+
+## SEO Files
+- **robots.txt**: Located at client/public/robots.txt - allows all crawlers
+- **sitemap.xml**: Located at client/public/sitemap.xml - includes all major sections
+
+## Semantic HTML
+- All sections use proper ARIA labels and semantic tags
+- Images include descriptive alt text with target keywords
+- Headers use proper hierarchy (h1, h2, h3)
+- Lazy loading on non-critical images

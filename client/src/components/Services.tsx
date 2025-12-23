@@ -13,8 +13,8 @@ export default function Services({ onSelectPackage }: ServicesProps) {
     {
       id: 'real-estate',
       icon: Home,
-      title: 'Real Estate Photography',
-      description: 'Stunning aerial shots that showcase properties from the best angles, highlighting unique features and surrounding areas.',
+      title: 'Real Estate Drone Photography',
+      description: 'Stunning aerial photography that showcases real estate properties from the best angles, highlighting unique features and surrounding areas for effective property marketing.',
       features: ['Property Exterior Shots', 'Neighborhood Context', 'Luxury Home Showcases', 'Land Development'],
       price: 'Starting at $299',
       popular: true
@@ -22,8 +22,8 @@ export default function Services({ onSelectPackage }: ServicesProps) {
     {
       id: 'construction',
       icon: Building2,
-      title: 'Construction Documentation',
-      description: 'Professional progress monitoring and site documentation for construction projects of all sizes.',
+      title: 'Construction Aerial Documentation',
+      description: 'Professional drone photography for progress monitoring and site documentation. Aerial video and photography for construction projects of all sizes.',
       features: ['Progress Documentation', 'Site Surveys', 'Safety Inspections', 'Project Timelines'],
       price: 'Starting at $399',
       popular: false
@@ -31,8 +31,8 @@ export default function Services({ onSelectPackage }: ServicesProps) {
     {
       id: 'commercial',
       icon: Camera,
-      title: 'Commercial Properties',
-      description: 'Comprehensive aerial photography for commercial real estate, office complexes, and industrial facilities.',
+      title: 'Commercial Property Media',
+      description: 'Comprehensive drone photography and aerial video for commercial real estate, office complexes, and industrial facilities.',
       features: ['Office Complexes', 'Industrial Sites', 'Retail Centers', 'Mixed-Use Properties'],
       price: 'Starting at $499',
       popular: false
@@ -40,17 +40,17 @@ export default function Services({ onSelectPackage }: ServicesProps) {
   ];
 
   return (
-    <section id="services" className="py-16 bg-background">
+    <section id="services" aria-label="Drone Photography Services" className="py-16 bg-background">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12">
+        <header className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Professional Drone Services
+            Professional Drone Photography Services
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Specialized aerial photography solutions tailored for real estate professionals and construction companies
+            Specialized aerial photography and video solutions from a licensed UAS pilot, tailored for real estate professionals and construction companies
           </p>
-        </div>
+        </header>
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">

@@ -15,13 +15,14 @@ export default function Hero({ onBookSession }: HeroProps) {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" aria-label="Hero Section" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImage} 
-          alt="Aerial view of Pennsylvania farm in winter"
+          alt="Professional drone aerial photography of Pennsylvania farmland - Orion Aerial Solutions UAS pilot services"
           className="w-full h-full object-cover"
+          loading="eager"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40"></div>
       </div>
@@ -34,13 +35,13 @@ export default function Hero({ onBookSession }: HeroProps) {
           </h2>
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-          Professional Aerial Photography
+          Professional Drone Photography
           <span className="block text-sky-400">for Real Estate & Construction</span>
         </h1>
         
         <p className="text-xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
-          Capture stunning aerial perspectives that showcase your properties and projects from above. 
-          Licensed, insured, and trusted by industry professionals.
+          Capture stunning aerial photography and video that showcase your properties and construction projects from above. 
+          Licensed UAS pilot with professional media services trusted by real estate and construction professionals.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">

@@ -37,17 +37,17 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-16 bg-background">
+    <section id="about" aria-label="About Our Drone Photography Company" className="py-16 bg-background">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
+        <header className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
             About Orion Aerial Solutions
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Professional aerial photography services with years of experience serving the real estate and construction industries
+            Professional drone photography and aerial video services with years of experience serving the real estate and construction industries. Licensed UAS pilot delivering exceptional media results.
           </p>
-        </div>
+        </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           {/* Left Column - Stats */}
@@ -71,14 +71,14 @@ export default function About() {
               Trusted by Industry Professionals
             </h3>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              With over 5 years of experience in aerial photography, Orion Aerial Solutions specializes in providing 
-              high-quality drone photography services for real estate agents, property developers, and 
+              With over 5 years of experience in aerial photography and video production, Orion Aerial Solutions specializes in providing 
+              high-quality drone photography and UAS media services for real estate agents, property developers, and 
               construction companies throughout Central and North PA.
             </p>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Our FAA-certified remote pilots bring technical expertise and artistic vision to every project, 
-              ensuring you receive professional results that exceed expectations. We understand the unique 
-              requirements of the real estate and construction industries, delivering images that help you 
+              Our FAA Part 107 certified UAS pilot brings technical expertise and artistic vision to every project, 
+              ensuring you receive professional drone photography and aerial video results that exceed expectations. We understand the unique 
+              requirements of the real estate and construction industries, delivering images and video media that help you 
               market properties effectively and document project progress accurately.
             </p>
 
