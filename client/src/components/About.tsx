@@ -73,7 +73,7 @@ export default function About() {
             <p className="text-muted-foreground mb-6 leading-relaxed">
               With over 5 years of experience in aerial photography and video production, Orion Aerial Solutions specializes in providing 
               high-quality drone photography and UAS media services for real estate agents, property developers, and 
-              construction companies throughout Central and North PA.
+              construction companies throughout central and northern PA.
             </p>
             <p className="text-muted-foreground mb-8 leading-relaxed">
               Our FAA Part 107 certified UAS pilot brings technical expertise and artistic vision to every project, 
