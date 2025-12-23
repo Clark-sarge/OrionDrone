@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Camera } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link } from 'wouter';
+import orionLogo from '@assets/OrionA_logo_1766454007989.jpg';
 
 export default function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -35,8 +36,7 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/">
             <div className="flex items-center gap-2 hover-elevate rounded-md px-2 py-1" data-testid="link-home">
-              <Camera className="w-8 h-8 text-primary" />
-              <span className="text-xl font-bold text-foreground">Orion Aerial Solutions</span>
+              <img src={orionLogo} alt="Orion Aerial Solutions" className="h-12 w-auto object-contain" />
             </div>
           </Link>
 
