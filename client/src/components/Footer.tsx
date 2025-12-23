@@ -27,7 +27,7 @@ export default function Footer() {
             </Link>
             <p className="text-muted-foreground mb-6 max-w-md leading-relaxed">
               Professional drone photography and aerial video services for real estate and construction industries. 
-              Licensed UAS pilot, insured, and trusted by industry professionals throughout Central and North PA.
+              Licensed UAS pilot, insured, and trusted by industry professionals throughout central and northern PA.
             </p>
             
             {/* Contact Info */}
@@ -42,7 +42,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2 text-sm" data-testid="footer-contact-location">
                 <MapPin className="w-4 h-4 text-primary" />
-                <span className="text-foreground">Central and North PA</span>
+                <span className="text-foreground">Central and Northern PA</span>
               </div>
             </div>
           </div>
