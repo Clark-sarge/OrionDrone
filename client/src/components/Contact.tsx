@@ -34,6 +34,13 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
       return await apiRequest('POST', '/api/quotes', data);
     },
     onSuccess: () => {
+      // Track Google Ads conversion
+      if (typeof window !== 'undefined' && (window as any).gtag) {
+        (window as any).gtag('event', 'conversion', {
+          'send_to': 'AW-17794431413/EZ6zCJ-639UbELXzhaVC'
+        });
+      }
+      
       toast({
         title: "Quote Request Sent!",
         description: "We'll get back to you within 2 hours. Check your email for confirmation.",
