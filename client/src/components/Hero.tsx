@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { PlayCircle, CheckCircle } from 'lucide-react';
 import heroImage from '@assets/CentralPAFarmImage0223_1760570721405.png';
+import Part107Badge from '@/components/Part107Badge';
 
 interface HeroProps {
   onBookSession: () => void;
@@ -75,6 +76,11 @@ export default function Hero({ onBookSession }: HeroProps) {
             <span className="text-sm font-medium">4K+ Resolution</span>
           </div>
         </div>
+      </div>
+
+      {/* Part 107 Badge - floating trust signal */}
+      <div className="absolute bottom-16 right-6 sm:right-10 opacity-90" data-testid="hero-part107-badge">
+        <Part107Badge size="sm" />
       </div>
 
       {/* Scroll Indicator */}

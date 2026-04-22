@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, Award, Users, Clock, Shield } from 'lucide-react';
 import pilotImage from '@assets/generated_images/Professional_drone_pilot_portrait_bbb0b912.png';
+import Part107Badge from '@/components/Part107Badge';
 
 export default function About() {
   const scrollToContact = () => {
@@ -88,13 +89,20 @@ export default function About() {
                 <Shield className="w-5 h-5 text-primary" />
                 Certifications & Insurance
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {certifications.map((cert, index) => (
-                  <div key={index} className="flex items-center gap-2" data-testid={`cert-${index}`}>
-                    <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
-                    <span className="text-sm text-foreground">{cert}</span>
-                  </div>
-                ))}
+              <div className="flex flex-wrap gap-6 items-start">
+                {/* Part 107 Badge */}
+                <div className="flex-shrink-0" data-testid="part107-badge">
+                  <Part107Badge size="md" />
+                </div>
+                {/* Certification list */}
+                <div className="flex flex-col gap-3 justify-center flex-1 min-w-[160px]">
+                  {certifications.map((cert, index) => (
+                    <div key={index} className="flex items-center gap-2" data-testid={`cert-${index}`}>
+                      <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                      <span className="text-sm text-foreground">{cert}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
