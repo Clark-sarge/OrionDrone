@@ -113,7 +113,7 @@ export default function Portfolio() {
                   <div className="relative aspect-video overflow-hidden">
                     <img 
                       src={item.image} 
-                      alt={`${item.title} - Professional drone aerial photography by Orion Aerial Solutions`}
+                      alt={`${item.title} - Professional drone aerial photography by Orion Aerial Media`}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -147,7 +147,7 @@ export default function Portfolio() {
                 <div className="relative aspect-video w-full">
                   <img 
                     src={item.image} 
-                    alt={`${item.title} - Professional drone aerial photography by Orion Aerial Solutions`}
+                    alt={`${item.title} - Professional drone aerial photography by Orion Aerial Media`}
                     className="w-full h-full object-cover"
                   />
                 </div>

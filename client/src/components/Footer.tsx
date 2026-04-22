@@ -22,7 +22,7 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Link href="/">
               <div className="flex items-center gap-2 mb-4">
-                <img src={orionLogo} alt="Orion Aerial Solutions - Professional Drone Photography" className="h-12 w-auto object-contain" />
+                <img src={orionLogo} alt="Orion Aerial Media - Professional Drone Photography" className="h-12 w-auto object-contain" />
               </div>
             </Link>
             <p className="text-muted-foreground mb-6 max-w-md leading-relaxed">
@@ -105,7 +105,7 @@ export default function Footer() {
         <div className="py-6 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <div>
-              <p>&copy; {currentYear} Orion Aerial Solutions. All rights reserved.</p>
+              <p>&copy; {currentYear} Orion Aerial Media. All rights reserved.</p>
             </div>
             <div className="flex gap-6">
               <span className="hover:text-primary transition-colors cursor-pointer" data-testid="footer-legal-privacy">Privacy Policy</span>

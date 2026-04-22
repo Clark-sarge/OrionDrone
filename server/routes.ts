@@ -43,7 +43,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       try {
         const ownerEmail = await resend.emails.send({
-          from: 'Orion Aerial Solutions <onboarding@resend.dev>',
+          from: 'Orion Aerial Media <onboarding@resend.dev>',
           to: 'orionaerial22@gmail.com',
           subject: `New Quote Request - ${serviceTypeName}`,
           html: `
@@ -76,9 +76,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       try {
         const customerEmail = await resend.emails.send({
-          from: 'Orion Aerial Solutions <onboarding@resend.dev>',
+          from: 'Orion Aerial Media <onboarding@resend.dev>',
           to: quoteData.email,
-          subject: 'Quote Request Received - Orion Aerial Solutions',
+          subject: 'Quote Request Received - Orion Aerial Media',
           html: `
             <h2>Thank You for Your Quote Request!</h2>
             <p>Hi ${quoteData.name},</p>
@@ -92,7 +92,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             <p>If you have any urgent questions, feel free to call us at <strong>570-441-9444</strong>.</p>
             <br />
             <p>Best regards,<br />
-            <strong>Orion Aerial Solutions</strong><br />
+            <strong>Orion Aerial Media</strong><br />
             Central and North PA<br />
             570-441-9444<br />
             orionaerial22@gmail.com</p>

@@ -43,7 +43,7 @@ export default function About() {
         {/* Header */}
         <header className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            About Orion Aerial Solutions
+            About Orion Aerial Media
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Professional drone photography and aerial video services with years of experience serving the real estate and construction industries. Licensed UAS pilot delivering exceptional media results.
@@ -72,7 +72,7 @@ export default function About() {
               Trusted by Industry Professionals
             </h3>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              With over 5 years of experience in aerial photography and video production, Orion Aerial Solutions specializes in providing 
+              With over 5 years of experience in aerial photography and video production, Orion Aerial Media specializes in providing 
               high-quality drone photography and UAS media services for real estate agents, property developers, and 
               construction companies throughout central and northern PA.
             </p>

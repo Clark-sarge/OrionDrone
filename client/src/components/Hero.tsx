@@ -21,7 +21,7 @@ export default function Hero({ onBookSession }: HeroProps) {
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImage} 
-          alt="Professional drone aerial photography of Pennsylvania farmland - Orion Aerial Solutions UAS pilot services"
+          alt="Professional drone aerial photography of Pennsylvania farmland - Orion Aerial Media UAS pilot services"
           className="w-full h-full object-cover"
           loading="eager"
         />
@@ -32,7 +32,7 @@ export default function Hero({ onBookSession }: HeroProps) {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="mb-4">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-sky-400 mb-2">
-            ORION AERIAL SOLUTIONS
+            ORION AERIAL MEDIA
           </h2>
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">

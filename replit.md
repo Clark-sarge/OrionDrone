@@ -1,6 +1,6 @@
 # Overview
 
-This is a professional drone photography business website for "Orion Aerial Solutions", specializing in aerial photography services for real estate and construction industries. The project is built as a modern full-stack web application using React, TypeScript, and Express.js with a focus on professional presentation and user experience.
+This is a professional drone photography business website for "Orion Aerial Media", specializing in aerial photography services for real estate and construction industries. The project is built as a modern full-stack web application using React, TypeScript, and Express.js with a focus on professional presentation and user experience.
 
 # User Preferences
 
@@ -85,7 +85,7 @@ Preferred communication style: Simple, everyday language.
 # SEO Configuration
 
 ## Meta Tags (in client/index.html)
-- **Title**: "Orion Aerial Solutions | Professional Drone Photography for Real Estate & Construction"
+- **Title**: "Orion Aerial Media | Professional Drone Photography for Real Estate & Construction"
 - **Description**: Licensed UAS drone pilot providing aerial photography and video services
 - **Keywords**: drone, drone photography, real estate, construction, UAS, aerial photography, media, video, pilot
 - **Canonical URL**: https://orionaerialmedia.com/
