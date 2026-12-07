@@ -6,11 +6,15 @@ import orionLogo from '@assets/OrionA_logo_1766454007989.jpg';
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const scrollToContact = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  };
+
+  const scrollToContact = () => {
+    scrollToSection('contact');
   };
 
   return (
@@ -51,10 +55,10 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-foreground mb-4">Services</h3>
             <ul className="space-y-2">
-              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-real-estate">Real Estate Drone Photography</span></Link></li>
-              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-construction">Construction Aerial Documentation</span></Link></li>
-              <li><Link href="/services"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-service-commercial">Commercial Property Media</span></Link></li>
-              <li><Link href="/portfolio"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-portfolio">View Portfolio</span></Link></li>
+              <li><button type="button" onClick={() => scrollToSection('services')} className="text-sm text-muted-foreground hover:text-primary transition-colors text-left" data-testid="footer-service-real-estate">Real Estate Drone Photography</button></li>
+              <li><button type="button" onClick={() => scrollToSection('services')} className="text-sm text-muted-foreground hover:text-primary transition-colors text-left" data-testid="footer-service-construction">Construction Aerial Documentation</button></li>
+              <li><button type="button" onClick={() => scrollToSection('services')} className="text-sm text-muted-foreground hover:text-primary transition-colors text-left" data-testid="footer-service-commercial">Commercial Property Media</button></li>
+              <li><button type="button" onClick={() => scrollToSection('portfolio')} className="text-sm text-muted-foreground hover:text-primary transition-colors text-left" data-testid="footer-link-portfolio">View Portfolio</button></li>
             </ul>
           </div>
 
@@ -62,10 +66,10 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold text-foreground mb-4">Company</h3>
             <ul className="space-y-2">
-              <li><Link href="/about"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-about">About Us</span></Link></li>
-              <li><Link href="/contact"><span className="text-sm text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-contact">Contact</span></Link></li>
+              <li><button type="button" onClick={() => scrollToSection('about')} className="text-sm text-muted-foreground hover:text-primary transition-colors text-left" data-testid="footer-link-about">About Us</button></li>
+              <li><button type="button" onClick={() => scrollToSection('contact')} className="text-sm text-muted-foreground hover:text-primary transition-colors text-left" data-testid="footer-link-contact">Contact</button></li>
               <li><span className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-testid="footer-link-faq">FAQ</span></li>
-              <li><span className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-testid="footer-link-pricing">Pricing</span></li>
+              <li><button type="button" onClick={() => scrollToSection('services')} className="text-sm text-muted-foreground hover:text-primary transition-colors text-left" data-testid="footer-link-pricing">Pricing</button></li>
             </ul>
             
             {/* Social Media */}

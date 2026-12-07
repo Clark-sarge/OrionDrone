@@ -8,13 +8,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Phone, Mail, MapPin, Clock, Calendar, Camera } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useMutation } from '@tanstack/react-query';
-import { apiRequest } from '@/lib/queryClient';
 
 interface ContactProps {
   preselectedService?: string;
   onServiceSelected?: () => void;
 }
+
+const serviceTypeMap: Record<string, string> = {
+  'real-estate': 'Real Estate Photography',
+  'construction': 'Construction Documentation',
+  'commercial': 'Commercial Properties',
+  'custom': 'Custom Project',
+};
 
 export default function Contact({ preselectedService = '', onServiceSelected }: ContactProps) {
   const [formData, setFormData] = useState({
@@ -29,44 +34,6 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
   });
   const { toast } = useToast();
 
-  const quoteMutation = useMutation({
-    mutationFn: async (data: typeof formData) => {
-      return await apiRequest('POST', '/api/quotes', data);
-    },
-    onSuccess: () => {
-      // Track Google Ads conversion
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'conversion', {
-          'send_to': 'AW-17794431413/EZ6zCJ-639UbELXzhaVC'
-        });
-      }
-      
-      toast({
-        title: "Quote Request Sent!",
-        description: "We'll get back to you within 2 hours. Check your email for confirmation.",
-      });
-      // Reset form
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        serviceType: '',
-        projectDate: '',
-        location: '',
-        message: ''
-      });
-    },
-    onError: (error: Error) => {
-      console.error('Quote submission error:', error);
-      toast({
-        title: "Failed to Send Request",
-        description: "Please try again or call us at 570-441-9444.",
-        variant: "destructive",
-      });
-    },
-  });
-
   useEffect(() => {
     if (preselectedService) {
       setFormData(prev => ({ ...prev, serviceType: preselectedService }));
@@ -77,13 +44,52 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
   }, [preselectedService, onServiceSelected]);
 
   const handleInputChange = (field: string, value: string) => {
-    console.log(`Form field ${field} updated:`, value);
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    quoteMutation.mutate(formData);
+
+    const serviceTypeName = serviceTypeMap[formData.serviceType] || formData.serviceType || 'General Inquiry';
+    const subject = `New Quote Request - ${serviceTypeName}`;
+    const bodyLines = [
+      `New Quote Request from Orion Aerial Media Website`,
+      `------------------------------------------------`,
+      `Service Type: ${serviceTypeName}`,
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      formData.phone ? `Phone: ${formData.phone}` : null,
+      formData.company ? `Company: ${formData.company}` : null,
+      `Project Location: ${formData.location}`,
+      formData.projectDate ? `Preferred Date: ${formData.projectDate}` : null,
+      formData.message ? `\nProject Description:\n${formData.message}` : null,
+    ].filter(Boolean);
+
+    const mailtoUrl = `mailto:orionaerial22@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    window.location.href = mailtoUrl;
+
+    // Track Google Ads conversion
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'conversion', {
+        'send_to': 'AW-17794431413/EZ6zCJ-639UbELXzhaVC'
+      });
+    }
+
+    toast({
+      title: "Opening Email Client",
+      description: "Your quote details have been pre-filled. Please press send in your email app!",
+    });
+
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      serviceType: '',
+      projectDate: '',
+      location: '',
+      message: ''
+    });
   };
 
   //todo: remove mock functionality
@@ -250,10 +256,9 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                     type="submit" 
                     size="lg" 
                     className="w-full" 
-                    disabled={quoteMutation.isPending}
                     data-testid="button-submit-quote"
                   >
-                    {quoteMutation.isPending ? 'Sending Request...' : 'Get Free Quote'}
+                    Get Free Quote
                   </Button>
                 </form>
               </CardContent>
