@@ -14,6 +14,8 @@ interface ContactProps {
   onServiceSelected?: () => void;
 }
 
+const WEB3FORMS_ACCESS_KEY = 'dd1d19aa-cb75-4ef6-9f05-ad10d7b84b18';
+
 const serviceTypeMap: Record<string, string> = {
   'real-estate': 'Real Estate Photography',
   'construction': 'Construction Documentation',
@@ -32,6 +34,7 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
     location: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -47,49 +50,74 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
 
-    const serviceTypeName = serviceTypeMap[formData.serviceType] || formData.serviceType || 'General Inquiry';
-    const subject = `New Quote Request - ${serviceTypeName}`;
-    const bodyLines = [
-      `New Quote Request from Orion Aerial Media Website`,
-      `------------------------------------------------`,
-      `Service Type: ${serviceTypeName}`,
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
-      formData.phone ? `Phone: ${formData.phone}` : null,
-      formData.company ? `Company: ${formData.company}` : null,
-      `Project Location: ${formData.location}`,
-      formData.projectDate ? `Preferred Date: ${formData.projectDate}` : null,
-      formData.message ? `\nProject Description:\n${formData.message}` : null,
-    ].filter(Boolean);
+    try {
+      const serviceTypeName = serviceTypeMap[formData.serviceType] || formData.serviceType || 'General Inquiry';
 
-    const mailtoUrl = `mailto:orionaerial22@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-    window.location.href = mailtoUrl;
-
-    // Track Google Ads conversion
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'conversion', {
-        'send_to': 'AW-17794431413/EZ6zCJ-639UbELXzhaVC'
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Quote Request - ${serviceTypeName} (${formData.name})`,
+          from_name: 'Orion Aerial Media Website',
+          replyto: formData.email,
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone || 'Not provided',
+          company: formData.company || 'Not provided',
+          service_type: serviceTypeName,
+          preferred_date: formData.projectDate || 'Not specified',
+          location: formData.location,
+          message: formData.message || 'No additional description provided',
+          botcheck: '',
+        }),
       });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        // Track Google Ads conversion
+        if (typeof window !== 'undefined' && (window as any).gtag) {
+          (window as any).gtag('event', 'conversion', {
+            'send_to': 'AW-17794431413/EZ6zCJ-639UbELXzhaVC'
+          });
+        }
+
+        toast({
+          title: "Quote Request Sent!",
+          description: "We'll get back to you within 2 hours during business hours.",
+        });
+
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          company: '',
+          serviceType: '',
+          projectDate: '',
+          location: '',
+          message: ''
+        });
+      } else {
+        throw new Error(result.message || 'Failed to submit form');
+      }
+    } catch (error) {
+      console.error('Quote submission error:', error);
+      toast({
+        title: "Failed to Send Request",
+        description: "Please try again or call us at 570-441-9444.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
-
-    toast({
-      title: "Opening Email Client",
-      description: "Your quote details have been pre-filled. Please press send in your email app!",
-    });
-
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      serviceType: '',
-      projectDate: '',
-      location: '',
-      message: ''
-    });
   };
 
   //todo: remove mock functionality
@@ -256,9 +284,10 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                     type="submit" 
                     size="lg" 
                     className="w-full" 
+                    disabled={isSubmitting}
                     data-testid="button-submit-quote"
                   >
-                    Get Free Quote
+                    {isSubmitting ? 'Sending Request...' : 'Get Free Quote'}
                   </Button>
                 </form>
               </CardContent>
