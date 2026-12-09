@@ -41,8 +41,8 @@ export default function Hero({ onBookSession }: HeroProps) {
         </h1>
         
         <p className="text-xl text-gray-200 mb-8 max-w-3xl mx-auto leading-relaxed">
-          Capture stunning aerial photography and video that showcase your properties and construction projects from above. 
-          Licensed UAS pilot with professional media services trusted by real estate and construction professionals.
+          Aerial photography and video for properties and construction sites near Williamsport and across
+          North-Central Pennsylvania. Owner-operated by Clark Sarge, an FAA Part 107 remote pilot.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -65,15 +65,15 @@ export default function Hero({ onBookSession }: HeroProps) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-white">
           <div className="flex items-center justify-center gap-2" data-testid="feature-licensed">
             <CheckCircle className="w-5 h-5 text-green-400" />
-            <span className="text-sm font-medium">Licensed & Insured</span>
+            <span className="text-sm font-medium">FAA Part 107 Remote Pilot</span>
           </div>
           <div className="flex items-center justify-center gap-2" data-testid="feature-delivery">
             <CheckCircle className="w-5 h-5 text-green-400" />
-            <span className="text-sm font-medium">24hr Delivery</span>
+            <span className="text-sm font-medium">24–48-Hour Standard Delivery</span>
           </div>
           <div className="flex items-center justify-center gap-2" data-testid="feature-quality">
             <CheckCircle className="w-5 h-5 text-green-400" />
-            <span className="text-sm font-medium">4K+ Resolution</span>
+            <span className="text-sm font-medium">4K Video & High-Resolution Stills</span>
           </div>
         </div>
       </div>

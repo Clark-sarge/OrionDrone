@@ -30,6 +30,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'real-estate': 'Real Estate Photography',
         'construction': 'Construction Documentation',
         'commercial': 'Commercial Properties',
+        'inspection-support': 'Inspection / Engineering Visual Documentation',
         'custom': 'Custom Project'
       };
       
@@ -82,7 +83,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           html: `
             <h2>Thank You for Your Quote Request!</h2>
             <p>Hi ${quoteData.name},</p>
-            <p>We've received your quote request for <strong>${serviceTypeName}</strong> and will get back to you within 2 hours during business hours.</p>
+            <p>We've received your quote request for <strong>${serviceTypeName}</strong> and will get back to you within one business day.</p>
             <h3>Your Request Details:</h3>
             <ul>
               <li><strong>Service:</strong> ${serviceTypeName}</li>
@@ -93,7 +94,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             <br />
             <p>Best regards,<br />
             <strong>Orion Aerial Media</strong><br />
-            Central and North PA<br />
+            Williamsport, PA & nearby<br />
             570-441-9444<br />
             orionaerial22@gmail.com</p>
           `,

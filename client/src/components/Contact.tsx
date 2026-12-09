@@ -1,13 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent,SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Phone, Mail, MapPin, Clock, Calendar, Camera } from 'lucide-react';
+import { Phone, Mail, MapPin, Calendar, Camera } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { getPackage, getServiceTypeLabel, isServiceType } from '@/data/packages';
+import { useSectionNavigation } from '@/hooks/use-section-navigation';
 
 interface ContactProps {
   preselectedService?: string;
@@ -15,13 +18,6 @@ interface ContactProps {
 }
 
 const WEB3FORMS_ACCESS_KEY = 'dd1d19aa-cb75-4ef6-9f05-ad10d7b84b18';
-
-const serviceTypeMap: Record<string, string> = {
-  'real-estate': 'Real Estate Photography',
-  'construction': 'Construction Documentation',
-  'commercial': 'Commercial Properties',
-  'custom': 'Custom Project',
-};
 
 export default function Contact({ preselectedService = '', onServiceSelected }: ContactProps) {
   const [formData, setFormData] = useState({
@@ -32,22 +28,28 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
     serviceType: '',
     projectDate: '',
     location: '',
-    message: ''
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const goToSection = useSectionNavigation();
 
   useEffect(() => {
     if (preselectedService) {
-      setFormData(prev => ({ ...prev, serviceType: preselectedService }));
+      if (isServiceType(preselectedService)) {
+        setFormData((prev) => ({ ...prev, serviceType: preselectedService }));
+      }
       if (onServiceSelected) {
         onServiceSelected();
       }
     }
   }, [preselectedService, onServiceSelected]);
 
+  const selectedPackage = getPackage(formData.serviceType);
+  const selectedServiceName = getServiceTypeLabel(formData.serviceType);
+
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -55,13 +57,13 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
     setIsSubmitting(true);
 
     try {
-      const serviceTypeName = serviceTypeMap[formData.serviceType] || formData.serviceType || 'General Inquiry';
+      const serviceTypeName = selectedServiceName || 'General Inquiry';
 
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
@@ -73,6 +75,7 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
           phone: formData.phone || 'Not provided',
           company: formData.company || 'Not provided',
           service_type: serviceTypeName,
+          selected_package: selectedPackage?.name || 'Not specified',
           preferred_date: formData.projectDate || 'Not specified',
           location: formData.location,
           message: formData.message || 'No additional description provided',
@@ -86,13 +89,13 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
         // Track Google Ads conversion
         if (typeof window !== 'undefined' && (window as any).gtag) {
           (window as any).gtag('event', 'conversion', {
-            'send_to': 'AW-17794431413/EZ6zCJ-639UbELXzhaVC'
+            send_to: 'AW-17794431413/EZ6zCJ-639UbELXzhaVC',
           });
         }
 
         toast({
-          title: "Quote Request Sent!",
-          description: "We'll get back to you within 2 hours during business hours.",
+          title: 'Quote Request Sent!',
+          description: "We'll get back to you within one business day.",
         });
 
         setFormData({
@@ -103,7 +106,7 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
           serviceType: '',
           projectDate: '',
           location: '',
-          message: ''
+          message: '',
         });
       } else {
         throw new Error(result.message || 'Failed to submit form');
@@ -111,41 +114,51 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
     } catch (error) {
       console.error('Quote submission error:', error);
       toast({
-        title: "Failed to Send Request",
-        description: "Please try again or call us at 570-441-9444.",
-        variant: "destructive",
+        title: 'Failed to Send Request',
+        description: 'Please try again or call us at 570-441-9444.',
+        variant: 'destructive',
       });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  //todo: remove mock functionality
-  const contactInfo = [
+  const contactInfo: {
+    icon: typeof Phone;
+    title: string;
+    details: string;
+    action: string;
+    href?: string;
+    section?: string;
+  }[] = [
     {
       icon: Phone,
       title: 'Phone',
       details: '570-441-9444',
-      action: 'Call Now'
+      action: 'Call Now',
+      href: 'tel:570-441-9444',
     },
     {
       icon: Mail,
       title: 'Email',
       details: 'orionaerial22@gmail.com',
-      action: 'Send Email'
+      action: 'Send Email',
+      href: 'mailto:orionaerial22@gmail.com',
     },
     {
       icon: MapPin,
       title: 'Service Area',
-      details: 'Central and North PA',
-      action: 'View Coverage'
+      details: 'Williamsport, Lycoming County & nearby North-Central PA',
+      action: 'View service area',
+      section: 'service-area',
     },
     {
-      icon: Clock,
-      title: 'Response Time',
-      details: 'Within 2 hours during business hours',
-      action: 'Learn More'
-    }
+      icon: Calendar,
+      title: 'Scheduling',
+      details: 'Shoots by appointment · Quote replies within one business day',
+      action: 'View FAQs',
+      section: 'faq',
+    },
   ];
 
   return (
@@ -153,11 +166,10 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-            Get Your Free Quote
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Request a Quote</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to capture stunning aerial views of your property? Get a personalized quote in minutes.
+            Tell us about the property or site, the views you need, and your preferred timing. Quote requests are
+            answered within one business day.
           </p>
         </div>
 
@@ -172,13 +184,35 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6" aria-label="Quote request form">
+                  <p className="text-sm text-muted-foreground">Fields marked * are required.</p>
+
+                  {(selectedPackage || selectedServiceName) && (
+                    <div
+                      className="rounded-md border border-primary/30 bg-primary/5 p-4"
+                      role="status"
+                      aria-live="polite"
+                      data-testid="selected-package-summary"
+                    >
+                      <p className="text-sm font-semibold text-foreground">
+                        Selected: {selectedPackage?.name || selectedServiceName}
+                        {selectedPackage ? ` — ${selectedPackage.price}` : ''}
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1">
+                        This sets the service for your request. Final scope, travel, and scheduling are confirmed in
+                        the written quote.
+                      </p>
+                    </div>
+                  )}
+
                   {/* Personal Info */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="name">Full Name *</Label>
                       <Input
                         id="name"
+                        name="name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={(e) => handleInputChange('name', e.target.value)}
                         placeholder="Your full name"
@@ -190,7 +224,9 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                       <Label htmlFor="email">Email Address *</Label>
                       <Input
                         id="email"
+                        name="email"
                         type="email"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={(e) => handleInputChange('email', e.target.value)}
                         placeholder="your@email.com"
@@ -205,7 +241,9 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                       <Label htmlFor="phone">Phone Number</Label>
                       <Input
                         id="phone"
+                        name="phone"
                         type="tel"
+                        autoComplete="tel"
                         value={formData.phone}
                         onChange={(e) => handleInputChange('phone', e.target.value)}
                         placeholder="xxx-xxx-xxxx"
@@ -216,6 +254,8 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                       <Label htmlFor="company">Company/Agency</Label>
                       <Input
                         id="company"
+                        name="company"
+                        autoComplete="organization"
                         value={formData.company}
                         onChange={(e) => handleInputChange('company', e.target.value)}
                         placeholder="Your company name"
@@ -228,26 +268,37 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="serviceType">Service Type *</Label>
-                      <Select 
-                        value={formData.serviceType} 
-                        onValueChange={(value) => handleInputChange('serviceType', value)} 
+                      <Select
+                        name="serviceType"
+                        value={formData.serviceType}
+                        onValueChange={(value) => handleInputChange('serviceType', value)}
                         required
                       >
-                        <SelectTrigger data-testid="select-service-type">
+                        <SelectTrigger
+                          id="serviceType"
+                          aria-label="Service type"
+                          aria-describedby="service-type-help"
+                          data-testid="select-service-type"
+                        >
                           <SelectValue placeholder="Select service type" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="real-estate">Real Estate Photography</SelectItem>
-                          <SelectItem value="construction">Construction Documentation</SelectItem>
-                          <SelectItem value="commercial">Commercial Properties</SelectItem>
+                          <SelectItem value="real-estate">Real Estate Photography — from $299</SelectItem>
+                          <SelectItem value="construction">Construction Documentation — from $399</SelectItem>
+                          <SelectItem value="commercial">Commercial Properties — from $499</SelectItem>
+                          <SelectItem value="inspection-support">Inspection / Engineering Visual Documentation</SelectItem>
                           <SelectItem value="custom">Custom Project</SelectItem>
                         </SelectContent>
                       </Select>
+                      <p id="service-type-help" className="text-xs text-muted-foreground mt-1">
+                        Choose the closest fit. Package selection fills this automatically.
+                      </p>
                     </div>
                     <div>
                       <Label htmlFor="projectDate">Preferred Date</Label>
                       <Input
                         id="projectDate"
+                        name="projectDate"
                         type="date"
                         value={formData.projectDate}
                         onChange={(e) => handleInputChange('projectDate', e.target.value)}
@@ -260,6 +311,8 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                     <Label htmlFor="location">Project Location *</Label>
                     <Input
                       id="location"
+                      name="location"
+                      autoComplete="street-address"
                       value={formData.location}
                       onChange={(e) => handleInputChange('location', e.target.value)}
                       placeholder="City, State or full address"
@@ -272,23 +325,33 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                     <Label htmlFor="message">Project Description</Label>
                     <Textarea
                       id="message"
+                      name="message"
                       value={formData.message}
                       onChange={(e) => handleInputChange('message', e.target.value)}
-                      placeholder="Tell us about your project, specific requirements, and any questions you have..."
+                      placeholder="Tell us about the property or site, the views you need, and any access or timing constraints..."
                       rows={4}
                       data-testid="textarea-message"
                     />
                   </div>
 
-                  <Button 
-                    type="submit" 
-                    size="lg" 
-                    className="w-full" 
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full"
                     disabled={isSubmitting}
                     data-testid="button-submit-quote"
                   >
                     {isSubmitting ? 'Sending Request...' : 'Get Free Quote'}
                   </Button>
+
+                  <p id="form-privacy" className="text-xs text-muted-foreground leading-relaxed">
+                    Your details are sent through Web3Forms so Orion Aerial Media can respond to this request. They
+                    are not sold. See the{' '}
+                    <Link href="/privacy-policy/" className="text-primary hover:underline">
+                      Privacy Policy
+                    </Link>{' '}
+                    for details.
+                  </p>
                 </form>
               </CardContent>
             </Card>
@@ -303,25 +366,28 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
               <CardContent className="space-y-4">
                 {contactInfo.map((info, index) => {
                   const Icon = info.icon;
-                  const getLink = () => {
-                    if (info.title === 'Phone') return 'tel:570-441-9444';
-                    if (info.title === 'Email') return 'mailto:orionaerial22@gmail.com';
-                    return '#';
-                  };
-                  
                   return (
-                    <div key={index} className="flex items-start gap-3" data-testid={`contact-info-${index}`}>
+                    <div key={info.title} className="flex items-start gap-3" data-testid={`contact-info-${index}`}>
                       <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
                         <Icon className="w-5 h-5 text-primary" />
                       </div>
                       <div>
                         <h4 className="font-medium text-foreground">{info.title}</h4>
                         <p className="text-sm text-muted-foreground mb-1">{info.details}</p>
-                        <Button variant="ghost" size="sm" className="h-auto p-0 text-xs" asChild>
-                          <a href={getLink()}>
+                        {info.href ? (
+                          <Button variant="ghost" size="sm" className="h-auto p-0 text-xs" asChild>
+                            <a href={info.href}>{info.action}</a>
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-auto p-0 text-xs"
+                            onClick={() => goToSection(info.section || '')}
+                          >
                             {info.action}
-                          </a>
-                        </Button>
+                          </Button>
+                        )}
                       </div>
                     </div>
                   );
@@ -329,19 +395,20 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
               </CardContent>
             </Card>
 
-            {/* Quick Response Badge */}
+            {/* Scheduling Card */}
             <Card>
               <CardContent className="p-6 text-center">
                 <Badge className="mb-3" variant="secondary">
-                  Quick Response Guarantee
+                  By Appointment
                 </Badge>
-                <h4 className="font-semibold text-foreground mb-2">2-Hour Response Time</h4>
+                <h4 className="font-semibold text-foreground mb-2">Shoots by appointment</h4>
                 <p className="text-sm text-muted-foreground mb-4">
-                  We typically respond to quote requests within 2 hours during business hours.
+                  Quote requests are answered within one business day. Flight timing depends on weather, airspace,
+                  and site conditions.
                 </p>
                 <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
                   <Calendar className="w-3 h-3" />
-                  Monday - Saturday, 8AM - 6PM PST
+                  Williamsport, PA & nearby
                 </div>
               </CardContent>
             </Card>

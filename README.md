@@ -9,11 +9,11 @@ Official website for **Orion Aerial Media** ([https://orionaerialmedia.com](http
 This repository contains the source code for the Orion Aerial Media website. Originally prototyped on Replit as a full-stack application, the site has been migrated to a **static Single-Page Application (SPA)** hosted on **GitHub Pages** with a custom domain registered on **Namecheap**.
 
 ### Key Features
-- **Service Showcases:** Dedicated sections for Real Estate Photography, Construction Progress Documentation, and Commercial Property Media.
+- **Service Showcases:** Dedicated pages for real-estate photography, construction progress documentation, and aerial visual documentation/inspection support, plus homepage package sections.
 - **Interactive Portfolio:** Filterable gallery of aerial photography and video work (`attached_assets/`).
 - **FAA Part 107 Credentialing:** Custom certified remote pilot badge and company overview.
 - **Quote Request Form:** Serverless contact and quote submission powered by **Web3Forms** (`https://api.web3forms.com/submit`), delivering inquiries directly to email without requiring a backend server.
-- **SEO & Analytics:** Configured with Open Graph tags, Twitter Cards, JSON-LD structured data (`LocalBusiness` and `ProfessionalService`), `sitemap.xml`, `robots.txt`, and Google Tag (`gtag.js`) conversion tracking.
+- **SEO & Analytics:** Configured with route-specific static metadata, Open Graph tags, Twitter Cards, JSON-LD structured data (`LocalBusiness` and `ProfessionalService`), `sitemap.xml`, `robots.txt`, and Google Tag (`gtag.js`) conversion tracking.
 
 ---
 
@@ -64,7 +64,7 @@ This repository contains the source code for the Orion Aerial Media website. Ori
 The site is hosted on **GitHub Pages** and deployed automatically via **GitHub Actions** (`.github/workflows/deploy.yml`):
 1. Every push to the `main` branch (or manual trigger via the **Actions** tab) starts the `Deploy to GitHub Pages` workflow.
 2. The workflow installs dependencies with `npm ci` and builds the static frontend via `npx vite build` into `dist/public`.
-3. `dist/public/index.html` is copied to `dist/public/404.html` to support client-side routing on GitHub Pages.
+3. The local Vite build plugin emits a real `index.html` for each public service/legal route, plus a `404.html` fallback for unknown SPA paths. The workflow also copies `dist/public/index.html` to `dist/public/404.html` for client-side routing.
 4. Because `client/public/CNAME` is included in the public directory, Vite automatically copies `CNAME` (`orionaerialmedia.com`) into `dist/public/CNAME` on every build so the custom domain is preserved across deployments.
 5. `actions/deploy-pages@v4` publishes the build artifact to GitHub Pages.
 
@@ -111,7 +111,9 @@ The domain **`orionaerialmedia.com`** is managed in **Namecheap** (`Advanced DNS
   1. Add new images to `attached_assets/`.
   2. Import and reference them in `client/src/components/Portfolio.tsx` (or `Hero.tsx` / `Services.tsx`).
 - **Updating Services, Pricing, or About Info:**
-  - Edit `client/src/components/Services.tsx`, `client/src/components/About.tsx`, or `client/src/components/Footer.tsx`.
+  - Edit package scope and starting prices in `client/src/data/packages.ts`.
+  - Edit the reusable service-page content in `client/src/data/servicePages.ts`.
+  - Edit `client/src/components/About.tsx` for business and credential information.
 - **Updating the Quote Request Form:**
   - Edit `client/src/components/Contact.tsx`. Form submissions are sent via POST to `https://api.web3forms.com/submit` using the `WEB3FORMS_ACCESS_KEY` constant.
 - **Updating SEO Metadata or Google Ads Tracking:**

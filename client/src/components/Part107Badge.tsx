@@ -111,26 +111,6 @@ export default function Part107Badge({ size = 'md' }: { size?: 'sm' | 'md' | 'lg
         strokeWidth="1.5"
       />
 
-      {/* Stars row */}
-      {[-2, -1, 0, 1, 2].map((offset, i) => {
-        const starX = center + offset * (inner * 0.14);
-        const starY = center - inner * 0.36;
-        return (
-          <text
-            key={i}
-            x={starX}
-            y={starY}
-            textAnchor="middle"
-            dominantBaseline="middle"
-            fontSize={font.pilot + 1}
-            fill="#fbbf24"
-            filter="url(#glowFilter)"
-          >
-            ★
-          </text>
-        );
-      })}
-
       {/* FAA label */}
       <text
         x={center}
