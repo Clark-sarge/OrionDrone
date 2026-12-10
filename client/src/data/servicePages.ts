@@ -71,7 +71,7 @@ export const servicePages: ServicePageContent[] = [
       {
         question: 'How much does real estate drone photography cost near Williamsport?',
         answer:
-          'The Real Estate package starts at $299 and includes up to 10 edited aerial photos for one property. Travel, video, and any extra scope are confirmed in a written quote before the shoot.',
+          'The Real Estate package starts at $79 and includes up to 10 edited aerial photos for one property. Travel, video, and any extra scope are confirmed in a written quote before the shoot.',
       },
       {
         question: 'Can you fly in my neighborhood?',
@@ -149,7 +149,7 @@ export const servicePages: ServicePageContent[] = [
       {
         question: 'How are recurring visits priced?',
         answer:
-          'The Construction package starts at $399 for a single visit with up to 15 edited progress photos. Recurring schedules, travel, and video are priced separately in the written quote.',
+          'The Construction package starts at $129 for a single visit with up to 15 edited progress photos. Recurring schedules, travel, and video are priced separately in the written quote.',
       },
       {
         question: 'What do you need from our site team?',

@@ -15,7 +15,7 @@ export const packages: Package[] = [
     id: 'real-estate',
     name: 'Real Estate Drone Photography',
     shortName: 'Real Estate',
-    price: 'Starting at $299',
+    price: 'Starting at $79',
     description:
       'Aerial listing photos for one property, planned around the home, lot, and nearby context.',
     deliverables: [
@@ -31,7 +31,7 @@ export const packages: Package[] = [
     id: 'construction',
     name: 'Construction Progress Documentation',
     shortName: 'Construction',
-    price: 'Starting at $399',
+    price: 'Starting at $129',
     description:
       'Repeatable aerial photo sets that help project teams see site conditions and progress over time.',
     deliverables: [
@@ -48,7 +48,7 @@ export const packages: Package[] = [
     id: 'commercial',
     name: 'Commercial Property Media',
     shortName: 'Commercial',
-    price: 'Starting at $499',
+    price: 'Starting at $199',
     description:
       'Aerial stills and a short video clip for commercial properties, facilities, and marketing use.',
     deliverables: [

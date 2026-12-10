@@ -283,9 +283,9 @@ export default function Contact({ preselectedService = '', onServiceSelected }: 
                           <SelectValue placeholder="Select service type" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="real-estate">Real Estate Photography — from $299</SelectItem>
-                          <SelectItem value="construction">Construction Documentation — from $399</SelectItem>
-                          <SelectItem value="commercial">Commercial Properties — from $499</SelectItem>
+                          <SelectItem value="real-estate">Real Estate Photography — from $79</SelectItem>
+                          <SelectItem value="construction">Construction Documentation — from $129</SelectItem>
+                          <SelectItem value="commercial">Commercial Properties — from $199</SelectItem>
                           <SelectItem value="inspection-support">Inspection / Engineering Visual Documentation</SelectItem>
                           <SelectItem value="custom">Custom Project</SelectItem>
                         </SelectContent>
